@@ -1,0 +1,41 @@
+# My SOC Home Lab 🛡️
+
+**My journey learning to be a SOC Analyst**  
+Built for hands-on experience — detection, hunting, incident response, and blue team skills.
+
+### Current Lab Setup (March 2026)
+
+- **Host**: Kali Linux (32 GB RAM)
+- **Main SIEM**: Security Onion 2.4 (VMware Workstation)
+  - 12 GB RAM
+  - 4 vCPU
+  - Network: NAT + Host-only
+  - IP: 192.168.144.50
+- **Secondary SIEM**: Wazuh (on Kali) + Windows Server victim (On VMware)
+- **Attack machine**: Kali Linux (red team simulation)
+
+### What I’ve Learned So Far
+
+Security Onion was the hardest thing I’ve set up yet.  
+I started on VirtualBox and spent 4 days fighting the same problem: `so-elastalert` kept disappearing after every reboot or ~1 hour.  
+Switched to VMware and everything became stable in 5 minutes.
+
+You can read the full story here:  
+→ [Security Onion Installation & Troubleshooting Guide](./01-Setup-Guides/Security-Onion-Installation-Troubleshooting.md)
+
+### Repository Structure
+
+- `Setup-Guides/` → How I installed and fixed everything
+- `Detections/` → Custom rules + real alerts I generated
+- `Incident-Walkthroughs/` → Full attack → detect → investigate stories
+- `TryHackMe/` → Progress and notes from THM paths
+- `Images/` → All screenshots
+
+### Goals
+
+- Finish TryHackMe SOC Level 1 + Level 2
+- Write at least one detection or incident walkthrough per week
+- Document everything so I can show real skills on LinkedIn and job applications
+
+Feel free to explore the folders above.  
+Feedback and suggestions are always welcome!

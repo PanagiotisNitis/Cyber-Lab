@@ -1,0 +1,36 @@
+Security Onion - Installation & Troubleshooting Guide (Standalone VM)
+
+**Author:** Panagiotis Nitis  
+**Date:** March 2026  
+**Goal:** Build a home lab for SOC Analyst learning (detection, hunting, incident response)
+
+## Lab Environment (Final Working Setup)
+
+- **Hypervisor**: VMware Workstation
+- **Host OS**: Kali Linux (32 GB RAM total)
+- **Guest VM**: Security Onion 2.4
+  - RAM: 12 GB 
+  - CPU: 4 vCPU
+  - Network: NAT, Host-only
+- **IP**: 192.168.144.50
+
+## Issues Encountered with VirtualBox
+
+During the initial installation on **VirtualBox**, I faced recurring problems:
+
+1. **so-elastalert container repeatedly became "missing"**
+   - After every reboot or after ~1 hour
+   - Manual command `sudo so-elastalert-restart` would bring it back temporarily
+   - Docker logs showed: `ConnectionTimeout` to `https://securityonion:9200` during index creation
+   
+2. **Very slow startup** (the most times 60+ minutes for full stack to become healthy)
+
+## Solution: Switch to VMware Workstation
+
+- Created a new VM in **VMware**
+- Same specs (12 GB RAM, 4 vCPU, NAT and Host-only Network)
+- Installed Security Onion 
+- **Result**: Full stack (including `so-elastalert`) came up cleanly in **~5 minutes**
+- No more disappearing containers
+- No more connection timeouts during ElastAlert startup
+- Much more stable overall
